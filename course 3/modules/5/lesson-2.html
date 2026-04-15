@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Claude Projects, memory, and your template library — From Brief to Live</title>
+<link rel="stylesheet" href="../../css/style.css"></head>
+<body>
+<nav class="site-nav"><a href="../../index.html" class="nav-logo">brief<span>→</span>live</a>
+<a href="../6/index.html" class="nav-cta">Module 6 →</a></nav>
+<div class="page-wrap"><div class="two-col">
+<aside class="sidebar" id="sidebar"></aside>
+<main class="lesson-content">
+<div class="lesson-eyebrow">Module 05 · Lesson 2 of 2</div>
+<h1 class="lesson-title">Claude Projects, memory, and your template library</h1>
+<p class="lesson-intro">Claude Projects give each workstream its own context. Memory builds automatically over time. A template library makes every future build faster. This lesson sets all three up.</p>
+<div class="lesson-meta"><span class="lesson-meta-item"><span class="lesson-meta-dot"></span>20 min setup</span></div>
+<div class="prose">
+<h2>Claude Projects — keep workstreams separate</h2>
+<p>Claude Projects (available in claude.ai on all paid plans) are isolated workspaces, each with their own instructions, uploaded files, and conversation history. The key benefit: context doesn't bleed between unrelated work. Your client A conversations don't affect your client B builds. Your marketing tools project doesn't carry assumptions from your finance reporting work.</p>
+<p>For marketing tool building, create at minimum one Project for each client or product area. Inside each Project, upload your brand file and anti-generic file as project documents — Claude reads them automatically before every conversation in that Project.</p>
+<p>To create a Project: claude.ai → left sidebar → New Project → name it → upload your brand and anti-generic files as Project Knowledge.</p>
+
+<h2>Auto-memory — what Claude builds over time</h2>
+<p>As you work in a Project, Claude builds memory of your patterns: build commands that worked, preferences you've expressed, decisions made in previous sessions. You don't configure this. It happens automatically and persists across sessions — so a Project you return to after two weeks picks up roughly where you left off.</p>
+<p>This is why building inside Projects is worth the habit change. A standalone conversation loses everything when you close it. A Project conversation accumulates context over time.</p>
+
+<h2>The handoff document</h2>
+<p>When you stop mid-build and need to come back, or when you're handing work to a developer to extend, ask Claude to write a handoff document before closing the session:</p>
+<div class="prompt-box">
+<span class="prompt-label">Generate a handoff document</span>
+<button class="copy-btn">Copy</button>
+Write a short handoff document for this project that I (or a developer) could use to continue work in a new session. Include:
+
+1. What this tool does in one sentence
+2. What's working well and should not be changed
+3. What still needs to be done
+4. How to update the data manually (if applicable)
+5. How it's deployed and how to deploy a new version
+
+Keep it under one page. Plain language, no jargon.
+</div>
+<p>Save this alongside the exported HTML file. If you're handing to a developer, paste it at the top of your first message to them. It prevents the most common handoff failure: rebuilding things that already worked.</p>
+
+<h2>Your template library</h2>
+<p>Every spec that produces a good result in one or two rounds is worth saving. After five or six projects you'll have a library of proven specs you can reuse with minor changes. A new landing page takes 10 minutes of customisation instead of starting from scratch.</p>
+<p>The simplest possible library: a Notion page, a Google Doc, or a notes folder with one saved spec per tool type. Label each by what it built and when. That's the entire system.</p>
+
+<h2>The complete system</h2>
+<p>You now have: scope → spec with brand context → Artifacts build → review loop → pre-launch check → deploy → Project memory → handoff doc → template saved for reuse.</p>
+<p>Every tool takes less time than the last. The brand file and anti-generic file mean first versions are closer to right. Projects mean context accumulates instead of resetting. The template library means future specs start from proven structure.</p>
+
+<div class="callout do">
+  <span class="callout-label">Course complete</span>
+  You have a live tool, the spec format, the three decisions, five complete tool walk-throughs, and the context engineering system. The next tool you build will be faster. The one after that, faster still.
+</div>
+<hr>
+<h2>Where to go next</h2>
+<p><strong>Going further — Skills and Agents:</strong> Module 6 covers the formal skills system: how to structure skills as reusable folders, build agents with dedicated roles, and wire them together so Claude routes complex tasks automatically. If Module 5 is about context, Module 6 is about architecture.</p>
+<p><strong>More tools to build:</strong> Return to the list in Module 1.1 and pick the next one. The spec templates in Module 2.3 are the starting point for each.</p>
+<p><strong>Content production with Claude:</strong> <a href="https://cc4.marketing" target="_blank">cc4.marketing</a> is the best free course for using Claude Code to accelerate campaign content — briefs, copy, SEO, strategy docs. It complements this course; they cover different outputs.</p>
+<p><strong>Going deeper on context engineering:</strong> Anthropic's official Claude Code best practices are at <a href="https://code.claude.com/docs/en/best-practices" target="_blank">code.claude.com/docs/en/best-practices</a> — the CLAUDE.md and memory sections are most relevant for marketing use cases.</p>
+</div>
+<div class="lesson-nav">
+<a href="index.html" class="lesson-nav-btn"><span class="lesson-nav-label">← Previous</span><span class="lesson-nav-title">CLAUDE.md + your brand files</span></a>
+<a href="../6/index.html" class="lesson-nav-btn next"><span class="lesson-nav-label">Next →</span><span class="lesson-nav-title">Module 06 · Skills + Agents</span></a>
+</div>
+</main></div></div>
+<script src="../../app.js"></script></body></html>

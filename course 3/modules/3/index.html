@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Do I need to save data? — the first decision — From Brief to Live</title>
+<link rel="stylesheet" href="../../css/style.css"></head>
+<body>
+<nav class="site-nav"><a href="../../index.html" class="nav-logo">brief<span>→</span>live</a>
+<div class="nav-links"><a href="../../index.html">Home</a><a href="lesson-2.html" class="nav-cta">Next →</a></div></nav>
+<div class="page-wrap"><div class="two-col">
+<aside class="sidebar" id="sidebar"></aside>
+<main class="lesson-content">
+<div class="lesson-eyebrow">Module 03 · Lesson 1 of 3</div>
+<h1 class="lesson-title">Do I need to save data? — the first decision</h1>
+<p class="lesson-intro">Most marketing tools don't need a database. This lesson tells you when you do, when you don't, and the exact prompt to tell Claude when you do.</p>
+<div class="lesson-meta"><span class="lesson-meta-item"><span class="lesson-meta-dot"></span>15 minutes</span></div>
+<div class="prose">
+<h2>The question behind the question</h2>
+<p>When someone asks "do I need a database," what they're really asking is: does this tool need to remember anything? If a user does something today, does the tool need to know about it tomorrow — or when a different user arrives?</p>
+<p>Most marketing tools for a single session don't need a database. A calculator doesn't need to save calculations. A quiz doesn't need to remember scores. A landing page doesn't need to store anything about the visitor.</p>
+<p>The moment you want to <em>keep</em> something — a form submission, a quiz result, a lead's information — you need somewhere to put it.</p>
+
+<h2>The three cases</h2>
+<h3>You do not need a database if:</h3>
+<ul>
+<li>The tool produces a result and the user reads it. Calculator, quiz, comparison page.</li>
+<li>The tool collects a form submission that goes directly to a third-party service (Mailchimp, HubSpot, a Google Sheet via Formspree). The third-party is the database.</li>
+<li>Everything the tool needs is built into the page — a comparison table, a pricing page, a static dashboard you update manually.</li>
+</ul>
+<h3>You need a database if:</h3>
+<ul>
+<li>You want to see a list of everyone who submitted the form, without a third-party service</li>
+<li>Users can create accounts and see their previous results or history</li>
+<li>The tool shows different content to different users based on who they are</li>
+</ul>
+<h3>The better middle path — connect to a third party</h3>
+<p>For most lead capture, the right answer is: use a third-party integration instead of a database. Collect the email, connect to Mailchimp or HubSpot, done — without managing infrastructure.</p>
+<div class="prompt-box">
+<span class="prompt-label">When you need a database — tell Claude specifically</span>
+<button class="copy-btn">Copy</button>
+This tool needs to save form submissions so I can view them later. Use Supabase for the database (Supabase has a free tier at supabase.com). Create a table called "submissions" with columns for: <span class="placeholder">[list your fields]</span>. Show a success message after submission. I don't need a user-facing list of submissions — just the backend storage.
+</div>
+<div class="callout tip">
+  <span class="callout-label">Simpler alternative for form capture</span>
+  Instead of a database, tell Claude: "Connect the form to a Google Sheet using Formspree (formspree.io — free for 50 submissions/month)." You get form submissions in a spreadsheet you already know how to use.
+</div>
+<p>Both Artifacts builds and Claude Cowork projects can set up Supabase integration when you ask for it. You don't configure it — you describe what you want to save and Claude handles the setup.</p>
+</div>
+<div class="lesson-nav">
+<a href="../2/lesson-3.html" class="lesson-nav-btn"><span class="lesson-nav-label">← Previous</span><span class="lesson-nav-title">Templates for marketing tools</span></a>
+<a href="lesson-2.html" class="lesson-nav-btn next"><span class="lesson-nav-label">Next →</span><span class="lesson-nav-title">Do I need login?</span></a>
+</div>
+</main></div></div>
+<script src="../../app.js"></script></body></html>

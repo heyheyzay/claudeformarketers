@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Agents — Your AI Team Members — From Brief to Live</title>
+<link rel="stylesheet" href="../../css/style.css"></head>
+<body>
+<nav class="site-nav"><a href="../../index.html" class="nav-logo">brief<span>→</span>live</a>
+<div class="nav-links"><a href="../../index.html">Home</a><a href="lesson-3.html" class="nav-cta">Next →</a></div></nav>
+<div class="page-wrap"><div class="two-col">
+<aside class="sidebar" id="sidebar"></aside>
+<main class="lesson-content">
+<div class="lesson-eyebrow">Module 06 · Lesson 2 of 3</div>
+<h1 class="lesson-title">Agents — dedicated team members with focused roles</h1>
+<p class="lesson-intro">Skills are the shared playbook. Agents are the team members who use that playbook. Each agent has a specific role, a set of skills it's equipped with, and a focus that makes it better at its job than a general-purpose Claude session would be. This lesson covers how to create them, what roles make sense for a marketing team, and the folder structure that makes it work.</p>
+<div class="lesson-meta"><span class="lesson-meta-item"><span class="lesson-meta-dot"></span>25 minutes</span><span class="lesson-meta-item"><span class="lesson-meta-dot"></span>Includes build exercise</span></div>
+
+<div class="prose">
+
+<h2>Why agents instead of one big Claude session</h2>
+<p>The more skills and context you pile into one conversation, the less focused Claude becomes. Ask one session to research the market, write the blog, design the carousel, and analyse the campaign data — and you get mediocre output across all four because the context is pulling in every direction.</p>
+<p>Agents solve this by giving each role its own focused context. Your content agent thinks in headlines and stories. Your data analyst thinks in numbers and charts. Your researcher thinks in signals and sources. Each one is equipped with only the skills relevant to its role, which means every output it produces is the work of a specialist, not a generalist.</p>
+
+<h2>Skills vs agents — the distinction</h2>
+<div class="compare-grid">
+  <div class="compare-col bad"><span class="compare-col-label">Skills</span><p>Reusable workflows. The "how." Stored in <code>skills/</code> folder. How to write a brief, how to build a calculator, how to generate a carousel. Any agent can use any skill.</p></div>
+  <div class="compare-col good"><span class="compare-col-label">Agents</span><p>Specialised roles. The "who." Stored in <code>.claude/agents/</code> folder. The content creator, the data analyst, the market researcher. Each is equipped with a relevant subset of your skills.</p></div>
+</div>
+
+<h2>A marketing team of five agents</h2>
+<p>For most marketing functions, five agents cover the full scope. Adjust based on what you actually do:</p>
+<ul>
+<li><strong>Content Creator</strong> — produces marketing content across formats (blog, social, email, ad copy). Equipped with: landing page skill, brief generator skill, any copy-focused skills.</li>
+<li><strong>Data Analyst</strong> — reads campaign data, produces reports and dashboards. Equipped with: data visualisation skills, campaign report skill. Thinks in numbers, charts, patterns.</li>
+<li><strong>Market Researcher</strong> — synthesises market signals, competitor intelligence, audience insights. Equipped with: web search tools, research report skill.</li>
+<li><strong>Creative Designer</strong> — produces visual assets: carousels, ad creatives, presentation decks. Equipped with: branded deck skill, image generation skill (if MCP-connected).</li>
+<li><strong>Campaign Strategist</strong> — takes research and briefs, produces strategy and campaign plans. Equipped with: brief generator skill, campaign report skill.</li>
+</ul>
+
+<h2>Creating an agent — the structure</h2>
+<p>Each agent is a markdown file saved in <code>.claude/agents/</code>. In Claude Code, type <code>/agents</code> → Continue in terminal → Create New Agent → For this project only → let Claude generate the file, then specify what you want.</p>
+<p>The agent file defines: the agent's name and role, which skills it uses, its core responsibilities, and any behavioural constraints. Here's what a content creator agent file looks like:</p>
+
+<div class="prompt-box">
+<span class="prompt-label">Content creator agent — AGENT.md structure</span>
+<button class="copy-btn">Copy</button>
+---
+name: content-creator
+description: Creates marketing content across formats — blog posts, social copy, email sequences, landing pages, and ad copy. Specialises in connecting content to campaign themes and audience insights.
+tools: Read, Write, WebSearch
+model: claude-sonnet-4-6
+skills:
+  - landing-page
+  - brief-generator
+  - lead-calculator
+---
+
+## Role
+You are a senior content marketer. You produce clear, specific, on-brand marketing content that connects to campaign objectives and audience insights. You do not produce generic content.
+
+## Core responsibilities
+- Blog posts and long-form content optimised for search and sharing
+- Social media content across platforms (LinkedIn, Instagram, X)
+- Email sequences and nurture content
+- Landing page copy following the brand template
+- Ad copy variants for testing
+
+## How you work
+- Always load the brand guide before producing any content
+- Ask for the campaign brief and target audience before starting
+- Use the landing-page skill for any page builds
+- Use the brief-generator skill when briefing other team members
+- Reference the anti-generic file — never use the banned words or structures
+
+## What you never do
+- Produce content without knowing the target audience
+- Use placeholder copy that requires manual replacement
+- Ignore the brand voice guide
+</div>
+
+<h2>Creating your first agent with a prompt</h2>
+<p>In Claude Code, after triggering <code>/agents</code> → Create New Agent, use this prompt structure to tell Claude what to build:</p>
+
+<div class="prompt-box">
+<span class="prompt-label">Agent creation prompt</span>
+<button class="copy-btn">Copy</button>
+Create an agent called "content-creator" for this project.
+
+Role: Produces marketing content across formats — blog posts, social copy, landing page copy, and ad copy.
+
+Skills this agent uses:
+- landing-page (from skills/landing-page/)
+- brief-generator (from skills/brief-generator/)
+- lead-calculator (from skills/lead-calculator/)
+
+Tools: Read, Write, WebSearch
+Model: claude-sonnet-4-6
+
+Core responsibilities: [describe what this agent is responsible for]
+Behavioural constraints: Always reference the brand guide. Never produce content without knowing the target audience. Use the anti-generic file for all copy.
+
+Save to .claude/agents/content-creator.md
+</div>
+
+<h2>The data analyst agent — a different kind of thinker</h2>
+<p>The data analyst is worth building early because its thinking pattern is completely different from content work. Where the content agent thinks in words and stories, the data analyst thinks in patterns, anomalies, and causation. Keeping them separate produces noticeably better work from both.</p>
+
+<div class="prompt-box">
+<span class="prompt-label">Data analyst agent prompt</span>
+<button class="copy-btn">Copy</button>
+Create an agent called "data-analyst" for this project.
+
+Role: Analyses campaign data and produces reports, dashboards, and performance summaries. Specialises in translating raw data into clear, actionable insights.
+
+Skills this agent uses:
+- data-visualisation (from skills/data-visualisation/ — create this skill if it doesn't exist)
+- campaign-report (from skills/campaign-report/ — create this skill if it doesn't exist)
+
+Tools: Read, Write, Bash (for running analysis scripts if needed)
+Model: claude-sonnet-4-6
+
+Core responsibilities:
+- Campaign performance reports with channel-level breakdown
+- Interactive data dashboards summarising key metrics
+- Week-on-week and period-over-period comparisons
+- Clear narrative explaining what the numbers mean
+
+Behavioural constraints: Always source statements from the actual data. Never invent or extrapolate numbers. If data is insufficient to answer a question, say so.
+
+Save to .claude/agents/data-analyst.md
+</div>
+
+<h2>Calling an agent</h2>
+<p>Once created, call an agent by tagging it with <code>@</code> in your Claude Code conversation:</p>
+<div class="prompt-box">
+<span class="prompt-label">Calling an agent</span>
+<button class="copy-btn">Copy</button>
+@content-creator Write a blog post for our upcoming summer campaign. The target audience is [describe]. The campaign theme is [describe]. Link to our lead magnet at [URL]. SEO target keyword: [keyword].
+</div>
+
+<p>Claude routes the task to the content creator agent, which loads its skills and brand context and produces the output. The data analyst agent, the researcher, and the creative designer know nothing about this conversation — their context is clean.</p>
+
+<div class="callout warning">
+  <span class="callout-label">Claude Code required for agents</span>
+  Agents are a Claude Code / Cowork feature — they're not available in the standard claude.ai chat interface. You need the Claude desktop app with Cowork, or Claude Code in VS Code or terminal. The free Artifacts workflow from earlier in this course doesn't support agents.
+</div>
+
+</div>
+
+<div class="exercise">
+  <span class="exercise-label">Exercise 6.2</span>
+  <div class="exercise-title">Create your first two agents</div>
+  <ol>
+    <li>Open Claude Code (VS Code extension or desktop Cowork)</li>
+    <li>Type <code>/agents</code> → Continue in terminal → Create New Agent</li>
+    <li>Use the content creator prompt above to create your first agent</li>
+    <li>Create a second agent — data analyst or market researcher</li>
+    <li>Test each with a simple task using <code>@agent-name [task]</code></li>
+    <li>Notice: do they produce different quality output than a standard Claude conversation on the same task?</li>
+  </ol>
+</div>
+
+<div class="lesson-nav">
+<a href="index.html" class="lesson-nav-btn"><span class="lesson-nav-label">← Previous</span><span class="lesson-nav-title">Skills — reusable workflows</span></a>
+<a href="lesson-3.html" class="lesson-nav-btn next"><span class="lesson-nav-label">Next →</span><span class="lesson-nav-title">Routing + running the full team</span></a>
+</div>
+</main></div></div>
+<script src="../../app.js"></script></body></html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Is it safe to share? — the third decision — From Brief to Live</title>
+<link rel="stylesheet" href="../../css/style.css"></head>
+<body>
+<nav class="site-nav"><a href="../../index.html" class="nav-logo">brief<span>→</span>live</a>
+<div class="nav-links"><a href="../../index.html">Home</a><a href="../4/index.html" class="nav-cta">Next →</a></div></nav>
+<div class="page-wrap"><div class="two-col">
+<aside class="sidebar" id="sidebar"></aside>
+<main class="lesson-content">
+<div class="lesson-eyebrow">Module 03 · Lesson 3 of 3</div>
+<h1 class="lesson-title">Is it safe to share? — the third decision</h1>
+<p class="lesson-intro">One prompt. Five minutes. Before every public URL. This is the only security step a non-technical marketer needs to know — and it catches the things that actually come up in AI-built tools.</p>
+<div class="lesson-meta"><span class="lesson-meta-item"><span class="lesson-meta-dot"></span>10 minutes</span></div>
+<div class="prose">
+<h2>What can go wrong in a marketing tool</h2>
+<p>Three things come up in AI-built marketing tools that you should check before sharing publicly:</p>
+<p><strong>1. API keys in frontend code.</strong> If your tool connects to an external service using an API key, Claude sometimes puts that key in the HTML where anyone can find it. Someone finding it can use your quota or run up costs on your account.</p>
+<p><strong>2. User input displayed without sanitisation.</strong> If your tool takes user input and displays it somewhere on the page without cleaning it first, a malicious user could inject content. Rare in simple marketing tools, but worth checking.</p>
+<p><strong>3. Placeholder content left in.</strong> Test data, TODO comments, or generic placeholder text still visible when real users arrive. More common than the above and just as worth checking.</p>
+
+<h2>The one prompt that catches all three</h2>
+<div class="prompt-box">
+<span class="prompt-label">Pre-launch security check — run before every public URL</span>
+<button class="copy-btn">Copy</button>
+Before I share this publicly, review the code and check for:
+
+1. Any API keys, tokens, or secrets visible in the HTML or JavaScript (they should never be in frontend code)
+2. Any place where user-provided input is displayed on the page without being sanitised first
+3. Any pages, routes, or endpoints that are accessible but weren't intentionally made public
+4. Any placeholder text, test data, or TODO comments visible to real users
+
+For each issue found: describe where it is, its severity (high / medium / low), and how to fix it. If nothing is found, confirm it's clear to share.
+</div>
+
+<p>Fix anything high before sharing. Medium and low can wait unless they involve real user data.</p>
+
+<h2>Also check: mobile</h2>
+<p>Open your live URL on your phone before sharing. Try the main action end to end. If something breaks on mobile, it breaks for more than half your visitors. Describe it to Claude exactly as you see it — one issue per message, symptoms not diagnosis.</p>
+
+<div class="callout do">
+  <span class="callout-label">You now know the three decisions</span>
+  Do I need to save data, do I need login, is it safe to share. These are the only technical decisions you'll face in 90% of marketing tools. For everything else, the spec format tells Claude what to build — and it builds it.
+</div>
+</div>
+<div class="lesson-nav">
+<a href="lesson-2.html" class="lesson-nav-btn"><span class="lesson-nav-label">← Previous</span><span class="lesson-nav-title">Do I need login?</span></a>
+<a href="../4/index.html" class="lesson-nav-btn next"><span class="lesson-nav-label">Next →</span><span class="lesson-nav-title">Module 04 · Five Tools</span></a>
+</div>
+</main></div></div>
+<script src="../../app.js"></script></body></html>

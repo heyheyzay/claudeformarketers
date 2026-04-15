@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>The review loop — from "not quite right" to done — From Brief to Live</title>
+<link rel="stylesheet" href="../../css/style.css"></head>
+<body>
+<nav class="site-nav"><a href="../../index.html" class="nav-logo">brief<span>→</span>live</a>
+<div class="nav-links"><a href="../../index.html">Home</a><a href="lesson-4.html" class="nav-cta">Next →</a></div></nav>
+<div class="page-wrap"><div class="two-col">
+<aside class="sidebar" id="sidebar"></aside>
+<main class="lesson-content">
+<div class="lesson-eyebrow">Module 01 · Lesson 3 of 4</div>
+<h1 class="lesson-title">The review loop — from "not quite right" to done</h1>
+<p class="lesson-intro">You have a first version. It's probably 60–70% right. This lesson covers the loop that gets it to 95% — and when to stop and ship instead of keep refining.</p>
+<div class="lesson-meta"><span class="lesson-meta-item"><span class="lesson-meta-dot"></span>20 minutes · Includes exercise</span></div>
+<div class="prose">
+<h2>The most common mistake in the review loop</h2>
+<p>Describing causes instead of symptoms. You look at something that feels wrong and try to diagnose why — "the flexbox is misaligned" or "the state management is broken" — when you don't actually know what's causing it. Claude doesn't need your diagnosis. It needs what you see vs what you expected to see.</p>
+<div class="compare-grid">
+  <div class="compare-col bad"><span class="compare-col-label">Don't — diagnosing causes</span><p>"The CSS padding is wrong on the results section"<br><br>"The component re-renders on every keystroke"<br><br>"The flexbox alignment is off"</p></div>
+  <div class="compare-col good"><span class="compare-col-label">Do — describing symptoms</span><p>"The results section looks cramped — not enough space around it"<br><br>"The calculation runs again when I click reset instead of clearing"<br><br>"The icon and text aren't lined up horizontally"</p></div>
+</div>
+
+<h2>Four lenses — review in this order</h2>
+<h3>1. Does it do the right thing?</h3>
+<p>Ignore how it looks. Does the tool do what you described? Try the main user action from start to finish. Note anything that doesn't behave as expected.</p>
+<h3>2. Does it look close enough?</h3>
+<p>Not perfect — close enough. Is the layout recognisably what you described? What are the two or three most impactful visual things that would prevent a real user from trusting it?</p>
+<h3>3. Is the copy yours?</h3>
+<p>Claude generates placeholder copy that sounds generic. List every piece of text you'd want to change before sharing publicly: headlines, button labels, form placeholders, error messages.</p>
+<h3>4. Does it work on mobile?</h3>
+<p>Resize your browser to phone width or open it on your phone. Note what breaks. More than half your visitors will be on mobile.</p>
+
+<h2>One issue per message</h2>
+<p>This is the rule that makes the review loop work. One change per message to Claude. Not "fix the spacing, change the headline, and make it mobile-friendly." One thing.</p>
+<p>When you bundle multiple requests, Claude sometimes applies all of them, sometimes misses some, and sometimes interprets one change in a way that undoes a previous fix. One issue per message gives you control.</p>
+
+<div class="prompt-box">
+<span class="prompt-label">Review prompt — visual issue</span>
+<button class="copy-btn">Copy</button>
+The results section looks cramped. I expected more space around it, similar to how the input section above is spaced. Add more padding around the results card so it feels less compressed.
+</div>
+
+<div class="prompt-box">
+<span class="prompt-label">Review prompt — copy change</span>
+<button class="copy-btn">Copy</button>
+Change the headline from "Calculate Your ROI" to "See how much you could save in 60 seconds". Change the button text from "Calculate" to "Show me the numbers". Keep everything else the same.
+</div>
+
+<div class="prompt-box">
+<span class="prompt-label">Review prompt — mobile fix</span>
+<button class="copy-btn">Copy</button>
+On mobile (screen width under 480px), the two input fields sit side by side and are too small to tap. Stack them vertically on mobile so each takes the full width.
+</div>
+
+<h2>When to stop</h2>
+<p>Stop when: a real person could use this without confusion, you wouldn't be embarrassed to share the URL with someone you respect, and the remaining issues are preferences rather than blockers.</p>
+<p>The remaining preferences get addressed in version two, after you've seen how real people actually use it. Every hour you spend refining before anyone has used it is an hour you'll never recover. Real user feedback will tell you what to fix next better than solo reviewing.</p>
+
+<div class="exercise">
+  <span class="exercise-label">Exercise 1.3</span>
+  <div class="exercise-title">Run your first review loop</div>
+  <ol>
+    <li>Review through the four lenses: does it work, look right, use your copy, work on mobile</li>
+    <li>Write your top 3 issues — one sentence each, symptom not diagnosis</li>
+    <li>Send them to Claude one at a time using the review prompt format</li>
+    <li>After each fix: is this shippable? Stop when yes.</li>
+  </ol>
+</div>
+</div>
+<div class="lesson-nav">
+<a href="lesson-2.html" class="lesson-nav-btn"><span class="lesson-nav-label">← Previous</span><span class="lesson-nav-title">Claude Artifacts — build in browser</span></a>
+<a href="lesson-4.html" class="lesson-nav-btn next"><span class="lesson-nav-label">Next →</span><span class="lesson-nav-title">Export, deploy, share</span></a>
+</div>
+</main></div></div>
+<script src="../../app.js"></script></body></html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Anti-patterns — the briefs that waste your time — From Brief to Live</title>
+<link rel="stylesheet" href="../../css/style.css"></head>
+<body>
+<nav class="site-nav"><a href="../../index.html" class="nav-logo">brief<span>→</span>live</a>
+<div class="nav-links"><a href="../../index.html">Home</a><a href="lesson-3.html" class="nav-cta">Next →</a></div></nav>
+<div class="page-wrap"><div class="two-col">
+<aside class="sidebar" id="sidebar"></aside>
+<main class="lesson-content">
+<div class="lesson-eyebrow">Module 02 · Lesson 2 of 3</div>
+<h1 class="lesson-title">Anti-patterns — the briefs that waste your time</h1>
+<p class="lesson-intro">Five brief patterns that consistently produce bad first versions. Each one is common. Each one is easy to fix once you see it.</p>
+<div class="lesson-meta"><span class="lesson-meta-item"><span class="lesson-meta-dot"></span>15 minutes</span></div>
+<div class="prose">
+<h2>Anti-pattern 1: The vague aesthetic brief</h2>
+<p>"Make it look professional and trustworthy. Clean design." These mean nothing. Every Claude-generated interface defaults to "professional and clean." Without a specific reference point, you get the most average interpretation of those words.</p>
+<div class="compare-grid">
+  <div class="compare-col bad"><span class="compare-col-label">Vague</span><p>"Make it look professional and trustworthy. Modern design."</p></div>
+  <div class="compare-col good"><span class="compare-col-label">Specific</span><p>"Visual feel similar to Linear's homepage — precise typography, generous whitespace. Accent colour #6366f1."</p></div>
+</div>
+<p>If you don't have a reference: "White background, one accent colour only, no illustrations or icons, serif headline font." Constraints are more useful than adjectives.</p>
+
+<h2>Anti-pattern 2: The feature list brief</h2>
+<p>The brief is a list of features with no user context. "It should have a form, a results section, a share button, a progress bar, and a back button." Claude builds all of them in a layout that doesn't reflect how anyone actually uses the tool — because you didn't describe who the user is or what they're doing.</p>
+<p>Features are outputs, not inputs. The spec starts with who and what they do. Features emerge from that.</p>
+
+<h2>Anti-pattern 3: The "and also" brief</h2>
+<p>"Build a landing page that captures email addresses, and also shows our pricing, and also has a FAQ section, and also lets people book a call." That's four tools described as one. The result does everything poorly and nothing well.</p>
+<p>One main action per tool. Everything else is version two. A focused tool done well is worth more than a sprawling tool done generically.</p>
+
+<h2>Anti-pattern 4: The technical instruction brief</h2>
+<p>"Use a CSS grid with three columns, React hooks for form state, and make sure the API calls are batched." Unless you know exactly what these mean and have a specific reason to require them, you're constraining Claude in ways that often produce worse results than letting it make its own choices.</p>
+<p>Describe what the user sees and does. Let Claude decide how to implement it. The exception: if you have a real technical requirement (must work without JavaScript, must embed in an iframe, must integrate with a specific API), state it clearly in the NOT BUILDING field.</p>
+
+<h2>Anti-pattern 5: The undescribed result</h2>
+<p>The brief describes everything before the main action but nothing after. "Users fill in the form and submit." And then? What do they see? What's the emotional moment when the tool delivers its value?</p>
+<p>The result moment is what users remember. It's often what determines whether they share the tool. Describe it with the same care as the input section.</p>
+</div>
+<div class="lesson-nav">
+<a href="index.html" class="lesson-nav-btn"><span class="lesson-nav-label">← Previous</span><span class="lesson-nav-title">The spec format</span></a>
+<a href="lesson-3.html" class="lesson-nav-btn next"><span class="lesson-nav-label">Next →</span><span class="lesson-nav-title">Templates for marketing tools</span></a>
+</div>
+</main></div></div>
+<script src="../../app.js"></script></body></html>

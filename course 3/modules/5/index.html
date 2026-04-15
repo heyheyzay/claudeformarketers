@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CLAUDE.md and your brand files — set up once, load forever — From Brief to Live</title>
+<link rel="stylesheet" href="../../css/style.css"></head>
+<body>
+<nav class="site-nav"><a href="../../index.html" class="nav-logo">brief<span>→</span>live</a>
+<div class="nav-links"><a href="../../index.html">Home</a><a href="lesson-2.html" class="nav-cta">Next →</a></div></nav>
+<div class="page-wrap"><div class="two-col">
+<aside class="sidebar" id="sidebar"></aside>
+<main class="lesson-content">
+<div class="lesson-eyebrow">Module 05 · Lesson 1 of 2</div>
+<h1 class="lesson-title">CLAUDE.md and your brand files — set up once, load forever</h1>
+<p class="lesson-intro">CLAUDE.md is a file Claude reads at the start of every session. Your brand file and anti-generic file sit alongside it. Together they mean every future build starts from full context instead of from zero.</p>
+<div class="lesson-meta"><span class="lesson-meta-item"><span class="lesson-meta-dot"></span>20 min setup</span></div>
+<div class="prose">
+<h2>Why context compounds</h2>
+<p>Every build in this course so far has started from scratch — you described who you are, what your brand looks like, and what tone you want, each time. The spec format from Module 2 reduces some of this. Context files eliminate it entirely.</p>
+<p>In 2026, context engineering has replaced prompt engineering as the primary leverage point with Claude. The model itself is rarely the bottleneck. What separates users who get consistently strong outputs from those who get inconsistent ones is the structure of what they load before they start — not the cleverness of any individual prompt.</p>
+
+<h2>CLAUDE.md — what it is</h2>
+<p><code>CLAUDE.md</code> is a plain markdown file that Claude reads at the start of every Claude Code or Cowork session. It contains persistent context: who you are, what the project is, coding conventions, workflows, and anything Claude can't infer from the work itself. Think of it as the briefing document your AI reads before every session so you never re-explain yourself.</p>
+<p>For marketing tool building, your CLAUDE.md doesn't need to be technical. It's a short document that tells Claude about your brand, your audience, and your standards — once, written down, loaded every time.</p>
+<p><strong>For Claude.ai Artifacts users (free tier):</strong> paste your brand file and anti-generic file at the top of every spec prompt. It takes 30 seconds and saves two or three review rounds on every build.</p>
+<p><strong>For Claude Cowork users (Pro):</strong> save these as files in your ABOUT ME/ folder and set Global Instructions to load them automatically before every session.</p>
+
+<h2>Your brand file</h2>
+<div class="prompt-box">
+<span class="prompt-label">Brand file — fill in once, paste at top of every spec</span>
+<button class="copy-btn">Copy</button>
+BRAND CONTEXT — read this before building anything:
+
+COMPANY:
+<span class="placeholder">[Company name]</span>. We <span class="placeholder">[what you do, one sentence]</span>. Our customers are <span class="placeholder">[specific description of who buys from you]</span>.
+
+VOICE:
+We sound <span class="placeholder">[2–3 adjectives that actually describe your writing]</span>. We do not sound <span class="placeholder">[2–3 adjectives describing what you're not]</span>. Example of our voice: "<span class="placeholder">[paste a real sentence from your best content]</span>"
+
+VISUAL:
+Primary colour: #<span class="placeholder">[hex]</span>
+Secondary colour: #<span class="placeholder">[hex]</span>
+Font preference: <span class="placeholder">[serif / sans-serif — or a specific font name]</span>
+Visual references: <span class="placeholder">[2–3 products or sites that feel right, e.g. "Linear, Stripe's docs, Notion"]</span>
+We avoid: <span class="placeholder">[e.g. "stock photos, gradient backgrounds, decorative illustrations"]</span>
+
+AUDIENCE:
+Primary buyer: <span class="placeholder">[specific person with job title and company type]</span>
+What they care most about: <span class="placeholder">[2–3 professional priorities]</span>
+What makes them distrust a vendor: <span class="placeholder">[what kills deals for you]</span>
+
+CTA DEFAULTS:
+Primary CTA: "<span class="placeholder">[your standard CTA text]</span>" → <span class="placeholder">[your URL]</span>
+Secondary CTA: "<span class="placeholder">[secondary CTA]</span>" → <span class="placeholder">[URL]</span>
+</div>
+
+<h2>Your anti-generic file</h2>
+<p>This is the file that stops Claude from producing output that sounds like every other AI-generated page. Taste is what you reject. Name the words, phrases, and structures you'd never use.</p>
+<div class="prompt-box">
+<span class="prompt-label">Anti-generic file — starter list to customise</span>
+<button class="copy-btn">Copy</button>
+ANTI-GENERIC RULES — apply to all copy in this build:
+
+NEVER USE THESE WORDS:
+leverage, utilise, synergy, seamless, streamline, empower, robust, cutting-edge, game-changing, innovative, best-in-class, world-class, holistic, transformative, elevate, delve, foster, paradigm, unlock, harness
+
+NEVER USE THESE STRUCTURES:
+- Headlines starting with "Introducing..."
+- CTAs ending with "today" (e.g. "Get started today")
+- Three-word benefit lists separated by em-dashes or pipes
+- Opening body copy with "In today's [adjective] world..."
+- Bullet points where every item starts with the same word
+
+OUR COPY SOUNDS LIKE:
+<span class="placeholder">[Paste 2–3 sentences from your best actual content]</span>
+
+OUR COPY DOES NOT SOUND LIKE:
+<span class="placeholder">[Paste 2–3 examples of AI-generated copy you'd never publish]</span>
+</div>
+
+<h2>How to use them — free tier</h2>
+<p>Create both files in a notes app or Google Doc. Label them "Brand file" and "Anti-generic file." When writing a spec, paste both at the top before the spec content. The builder reads all of it as one prompt. The 30 seconds this takes saves 2–3 review rounds on every build.</p>
+
+<h2>How to use them — Claude Cowork (Pro)</h2>
+<p>In Claude Cowork, create a folder called <code>ABOUT ME/</code>. Save your brand file as <code>brand.md</code> and your anti-generic file as <code>anti-generic.md</code> inside it. Then go to Settings → Cowork → Edit Global Instructions and add: "Always read the files in ABOUT ME/ before starting any task." From that point on, every Cowork session starts with your full context loaded automatically.</p>
+</div>
+<div class="lesson-nav">
+<a href="../4/lesson-5.html" class="lesson-nav-btn"><span class="lesson-nav-label">← Previous</span><span class="lesson-nav-title">Client dashboard</span></a>
+<a href="lesson-2.html" class="lesson-nav-btn next"><span class="lesson-nav-label">Next →</span><span class="lesson-nav-title">Projects, memory + template library</span></a>
+</div>
+</main></div></div>
+<script src="../../app.js"></script></body></html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Build a lead calculator — your highest-converting lead magnet — From Brief to Live</title>
+<link rel="stylesheet" href="../../css/style.css"></head>
+<body>
+<nav class="site-nav"><a href="../../index.html" class="nav-logo">brief<span>→</span>live</a>
+<div class="nav-links"><a href="../../index.html">Home</a><a href="lesson-2.html" class="nav-cta">Next →</a></div></nav>
+<div class="page-wrap"><div class="two-col">
+<aside class="sidebar" id="sidebar"></aside>
+<main class="lesson-content">
+<div class="lesson-eyebrow">Module 04 · Lesson 1 of 5</div>
+<h1 class="lesson-title">Build a lead calculator — your highest-converting lead magnet</h1>
+<p class="lesson-intro">A calculator that uses the visitor's own numbers to show them what they're leaving on the table. Converts 2–4× better than a PDF download. 45–60 minutes to build.</p>
+<div class="lesson-meta"><span class="lesson-meta-item"><span class="lesson-meta-dot"></span>45–60 min build</span></div>
+<div class="prose">
+<h2>These are skills, not one-off builds</h2>
+<p>Each tool in this module is a <strong>skill</strong> — a reusable, named workflow you save and trigger again whenever you need it. A one-off build gets you one tool. A skill gets you every future version of that tool in a fraction of the time.</p>
+<p>After building each one, save the spec and the finished HTML as a skill in your template library (covered in Module 5). When you need another lead calculator for a different campaign or client, you pull the skill, update the inputs, and rebuild in minutes. Module 6 goes deeper on the formal skills system — for now, think of what you're building here as your first five skills.</p>
+
+<h2>Why calculators convert</h2>
+<p>A PDF lead magnet requires trust before value. The visitor must believe your content is worth their email before seeing any of it. Calculators flip this: they deliver personalised value immediately, using the visitor's own numbers, and then ask for the email. The result moment — "You're leaving $47,000 of pipeline on the table each year" — feels specific to them because it is.</p>
+
+<h2>The worked spec</h2>
+<div class="prompt-box">
+<span class="prompt-label">Lead calculator — ready to submit to claude.ai</span>
+<button class="copy-btn">Copy</button>
+Build a lead generation ROI calculator.
+
+WHO IT'S FOR:
+A Head of Marketing or VP Marketing at a B2B SaaS company (50–500 employees) preparing a quarterly budget review who needs to justify ad spend to a CFO who doesn't understand marketing metrics.
+
+WHAT THEY DO:
+Enter three numbers: monthly marketing budget ($), current MQLs per month, and average deal size ($).
+
+WHAT HAPPENS AFTER:
+See a results card showing:
+- Their current estimated cost per MQL
+- Projected MQLs if CPL improved by 25%
+- The annual pipeline revenue difference in dollars
+- A bold headline using their actual numbers: "You could add $[X] to your pipeline this year."
+- A CTA button: "See how we do it →" linking to "#"
+
+VISUAL FEEL:
+Data-forward and precise. Similar visual language to Stripe's documentation or Baremetrics' public stats. Primary colour #0f172a (near-black), accent #6366f1. Large prominent numbers in the results card.
+
+NOT BUILDING:
+No user accounts. No email capture before showing results. No database — all calculated in the browser. No sharing feature. No PDF export.
+
+CONTENT TO INCLUDE:
+Page headline: "What's your demand generation gap?"
+Subheadline: "Enter three numbers to see your pipeline opportunity."
+Input labels: "Monthly marketing budget ($)" / "MQLs generated per month" / "Average deal size ($)"
+Calculate button: "Calculate my gap"
+</div>
+
+<h2>Add the email gate after testing</h2>
+<p>Once the calculator works, add this: an email capture step between calculation and result. Build and test the logic first, then add the gate.</p>
+<div class="prompt-box">
+<span class="prompt-label">Add email gate — run after confirming the calculator works</span>
+<button class="copy-btn">Copy</button>
+After the user submits their numbers, instead of showing results immediately, show an email capture step: "Your results are ready. Enter your work email to see them." One email input, one button ("Show my results"). After they enter a valid work email, show the results card.
+
+For now, just show the results after email entry without connecting to any service — I'll add the Mailchimp/HubSpot integration separately. Make sure the email is validated (must contain @ and a domain) before showing results.
+</div>
+</div>
+<div class="lesson-nav">
+<a href="../3/lesson-3.html" class="lesson-nav-btn"><span class="lesson-nav-label">← Previous</span><span class="lesson-nav-title">Is it safe to share?</span></a>
+<a href="lesson-2.html" class="lesson-nav-btn next"><span class="lesson-nav-label">Next →</span><span class="lesson-nav-title">Campaign landing page</span></a>
+</div>
+</main></div></div>
+<script src="../../app.js"></script></body></html>

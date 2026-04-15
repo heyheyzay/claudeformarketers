@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Do I need login? — the second decision — From Brief to Live</title>
+<link rel="stylesheet" href="../../css/style.css"></head>
+<body>
+<nav class="site-nav"><a href="../../index.html" class="nav-logo">brief<span>→</span>live</a>
+<div class="nav-links"><a href="../../index.html">Home</a><a href="lesson-3.html" class="nav-cta">Next →</a></div></nav>
+<div class="page-wrap"><div class="two-col">
+<aside class="sidebar" id="sidebar"></aside>
+<main class="lesson-content">
+<div class="lesson-eyebrow">Module 03 · Lesson 2 of 3</div>
+<h1 class="lesson-title">Do I need login? — the second decision</h1>
+<p class="lesson-intro">Login adds six features on top of your actual product. Almost every marketing tool you build does not need it. This lesson covers the rare exceptions — and a simpler alternative for most cases.</p>
+<div class="lesson-meta"><span class="lesson-meta-item"><span class="lesson-meta-dot"></span>15 minutes</span></div>
+<div class="prose">
+<h2>What login actually means</h2>
+<p>When you add login, you're adding: a sign-up flow, a sign-in flow, a password reset flow, email verification, session management, and a way for users to see only their own data. That's five or six additional features on top of whatever the tool does.</p>
+<p>It also means every user must create an account before using your tool. For most marketing tools — calculators, landing pages, comparison pages, brief generators — that's a conversion killer.</p>
+
+<div class="decision-box">
+  <div class="decision-question">Does each user need to see their own private data that others can't see?</div>
+  <div class="decision-options">
+    <div class="decision-opt"><span class="decision-opt-key">No →</span> You don't need login. This covers calculators, quizzes, landing pages, comparison pages, brief generators, and most lead magnets.</div>
+    <div class="decision-opt"><span class="decision-opt-key">Yes →</span> You probably need login. A client dashboard each client accesses privately, a tool that saves a user's history, anything with personal or sensitive data.</div>
+  </div>
+</div>
+
+<h2>The simpler alternative — a shared password</h2>
+<p>If you want to restrict access without full user accounts — like a client dashboard you share with one specific client — password-protect the page with a single shared password. Much simpler than authentication.</p>
+<div class="prompt-box">
+<span class="prompt-label">Simple password protection — no accounts needed</span>
+<button class="copy-btn">Copy</button>
+Add simple password protection to this page. When someone visits the URL, show a password entry screen. The password is: <span class="placeholder">[your password]</span>. If correct, show the page. If wrong, show an error message. No user accounts — just a single shared password.
+</div>
+<p>This is appropriate for a client metrics page or an internal team tool. It's not appropriate for anything handling sensitive personal data at scale — that needs proper authentication.</p>
+
+<div class="callout warning">
+  <span class="callout-label">Don't add login to your first five projects</span>
+  Build tools that don't require accounts. They're faster to build, convert better, and teach you the fundamentals. Module 4's client dashboard is the one place login appears — and even there, the password approach is shown first.
+</div>
+</div>
+<div class="lesson-nav">
+<a href="index.html" class="lesson-nav-btn"><span class="lesson-nav-label">← Previous</span><span class="lesson-nav-title">Do I need to save data?</span></a>
+<a href="lesson-3.html" class="lesson-nav-btn next"><span class="lesson-nav-label">Next →</span><span class="lesson-nav-title">Is it safe to share?</span></a>
+</div>
+</main></div></div>
+<script src="../../app.js"></script></body></html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Claude Artifacts — build your first tool in the browser — From Brief to Live</title>
+<link rel="stylesheet" href="../../css/style.css"></head>
+<body>
+<nav class="site-nav"><a href="../../index.html" class="nav-logo">brief<span>→</span>live</a>
+<div class="nav-links"><a href="../../index.html">Home</a><a href="lesson-3.html" class="nav-cta">Next →</a></div></nav>
+<div class="page-wrap"><div class="two-col">
+<aside class="sidebar" id="sidebar"></aside>
+<main class="lesson-content">
+<div class="lesson-eyebrow">Module 01 · Lesson 2 of 4</div>
+<h1 class="lesson-title">Claude Artifacts — build your first tool in the browser</h1>
+<p class="lesson-intro">Claude's Artifacts panel is a live preview that appears alongside your conversation. This lesson walks through using it to go from description to working tool — and covers when to use Artifacts vs Claude Cowork.</p>
+<div class="lesson-meta"><span class="lesson-meta-item"><span class="lesson-meta-dot"></span>25 minutes · Includes build exercise</span></div>
+<div class="prose">
+<h2>What Artifacts actually does</h2>
+<p>When you ask Claude to build something in claude.ai, it produces an Artifact: a live, interactive version of the tool that appears in a panel on the right side of your screen. You can click buttons, fill in forms, and see results — in real time, while Claude builds and refines it.</p>
+<p>This is not a code preview. The Artifact <em>is</em> the tool running in your browser. When it looks right and behaves correctly, you download the HTML file with one click and deploy it anywhere static hosting exists — Netlify, GitHub Pages, Tiiny.host, wherever.</p>
+<p>Artifacts are available on the free plan. Enable them at: claude.ai → your profile → Settings → Capabilities → Artifacts toggle on.</p>
+
+<h2>Artifacts vs Claude Cowork — which to use</h2>
+<div class="decision-box">
+  <div class="decision-question">Is your tool self-contained — all the logic runs in the browser, no external data needed?</div>
+  <div class="decision-options">
+    <div class="decision-opt"><span class="decision-opt-key">Yes →</span> Use <strong>Claude Artifacts</strong> in claude.ai. Calculators, quizzes, comparison pages, brief generators, landing pages. Everything in Module 1–4 works here.</div>
+    <div class="decision-opt"><span class="decision-opt-key">No →</span> Use <strong>Claude Cowork</strong> (desktop app + Pro). Tools that read from real files, connect to APIs, run on a schedule, or need to persist data between sessions.</div>
+  </div>
+</div>
+<p>For this module, everything is Artifacts. Cowork appears in Modules 4 and 5 where it's contextually appropriate.</p>
+
+<h2>Your first build prompt</h2>
+<p>Open claude.ai. Paste this, filled in with your tool from Lesson 1.1:</p>
+<div class="prompt-box">
+<span class="prompt-label">First Artifacts build prompt</span>
+<button class="copy-btn">Copy</button>
+Build a <span class="placeholder">[type of tool]</span> for <span class="placeholder">[who will use it]</span>.
+
+The user should be able to <span class="placeholder">[the one main action]</span>.
+
+After they complete that, show them <span class="placeholder">[what they see — result, confirmation, output]</span>.
+
+Design: clean and simple. White background. <span class="placeholder">[One accent colour hex, or "use a neutral palette"]</span>.
+
+No user accounts. No login required.
+</div>
+
+<h3>Example — ROI calculator</h3>
+<div class="prompt-box">
+<span class="prompt-label">Example</span>
+<button class="copy-btn">Copy</button>
+Build an ROI calculator for B2B marketing managers.
+
+The user should be able to enter their monthly ad spend and current cost per lead.
+
+After they submit, show them their projected cost per lead if they improved performance by 25%, the estimated additional leads per month, and a simple comparison. Use large, prominent numbers for the results.
+
+Design: clean and minimal. White background. Accent colour #2563eb.
+
+No user accounts. No login required.
+</div>
+
+<h2>What happens next</h2>
+<p>Paste your prompt. Watch the Artifact build in real time on the right. Within 1–2 minutes you'll have a working interactive version. It will not be perfect — that's expected and fine. The next lesson is the review loop: how to get from "close" to "done" without starting over.</p>
+
+<div class="callout warning">
+  <span class="callout-label">Resist the urge to add features immediately</span>
+  When you see the first version, the instinct is to immediately say "also add a..." Don't. See the full first version first. Review it as a whole. Then iterate one thing at a time. Adding requirements mid-build creates incoherence.
+</div>
+
+<div class="exercise">
+  <span class="exercise-label">Exercise 1.2</span>
+  <div class="exercise-title">Submit your first build prompt</div>
+  <ol>
+    <li>Go to claude.ai — confirm Artifacts is enabled in Settings → Capabilities</li>
+    <li>Fill in the build prompt template with your tool from Lesson 1.1</li>
+    <li>Submit it and watch the Artifact build</li>
+    <li>Interact with the result — try the main user action end to end</li>
+    <li>Note: does it do what you described? Keep this observation for the next lesson.</li>
+  </ol>
+</div>
+</div>
+<div class="lesson-nav">
+<a href="index.html" class="lesson-nav-btn"><span class="lesson-nav-label">← Previous</span><span class="lesson-nav-title">What to build</span></a>
+<a href="lesson-3.html" class="lesson-nav-btn next"><span class="lesson-nav-label">Next →</span><span class="lesson-nav-title">The review loop</span></a>
+</div>
+</main></div></div>
+<script src="../../app.js"></script></body></html>

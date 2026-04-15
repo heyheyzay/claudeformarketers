@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Skills — Reusable Workflows — From Brief to Live</title>
+<link rel="stylesheet" href="../../css/style.css"></head>
+<body>
+<nav class="site-nav"><a href="../../index.html" class="nav-logo">brief<span>→</span>live</a>
+<div class="nav-links"><a href="../../index.html">Home</a><a href="lesson-2.html" class="nav-cta">Next →</a></div></nav>
+<div class="page-wrap"><div class="two-col">
+<aside class="sidebar" id="sidebar"></aside>
+<main class="lesson-content">
+<div class="lesson-eyebrow">Module 06 · Lesson 1 of 3</div>
+<h1 class="lesson-title">Skills — reusable workflows you teach once</h1>
+<p class="lesson-intro">A skill is a saved, named workflow Claude can trigger automatically. Instead of re-explaining how to build your branded landing page every time, you teach it once, save it, and call it by name. This lesson covers how to structure skills, how to build them from brand templates, and how they connect to everything you built in Modules 4 and 5.</p>
+<div class="lesson-meta"><span class="lesson-meta-item"><span class="lesson-meta-dot"></span>25 minutes</span><span class="lesson-meta-item"><span class="lesson-meta-dot"></span>Includes setup exercise</span></div>
+
+<div class="prose">
+
+<h2>Skills vs one-off prompts</h2>
+<p>Every spec you wrote in Module 4 produced a result. But to produce it again — for a new client, a new campaign, a new quarter — you'd paste the spec again, explain the brand again, describe the template again. That's the tax a one-off prompt charges you every time.</p>
+<p>A skill eliminates that tax. It's a folder containing a <code>SKILL.md</code> file (Claude's instructions for how to run the workflow), any reference materials (brand templates, style guides, examples), and optionally any supporting scripts. Once built, Claude loads it automatically when the context matches — you just say "build a campaign landing page" and the skill runs.</p>
+<p>This is what Anthropic's Claude Code best practices call "context engineering for repeatable workflows." The model is the same. The leverage comes from what you load around it.</p>
+
+<h2>Anatomy of a skill</h2>
+<p>A skill lives in a <code>skills/</code> folder inside your project. Each skill is its own subfolder:</p>
+<div class="prompt-box">
+<span class="prompt-label">Skills folder structure</span>
+<button class="copy-btn">Copy</button>
+marketing/
+  skills/
+    landing-page/
+      SKILL.md          ← instructions for Claude
+      template.html     ← your reference template
+      style-guide.md    ← visual standards
+    brief-generator/
+      SKILL.md
+      example-brief.md  ← example of a good brief output
+    lead-calculator/
+      SKILL.md
+      example-output.html
+</div>
+
+<p>The <code>SKILL.md</code> file tells Claude: what this skill does, when to use it, what inputs it needs, what the output should look like, and any brand or style constraints to apply. It's short — usually one page — but specific.</p>
+
+<h2>The reference-based method</h2>
+<p>The most effective way to build a marketing skill is to give Claude an existing example of what "good" looks like and have it learn from that. Not copy it — learn the patterns, the structure, the visual logic.</p>
+<p>Here's the workflow:</p>
+<ol>
+<li><strong>Collect your reference materials.</strong> Take the best landing page you've built (or one you admire), your brand guide, your standard template. Put them in the skill subfolder.</li>
+<li><strong>Ask Claude to analyse them first.</strong> Before building the skill, have Claude study the materials and produce a detailed analysis of the patterns it sees: layout logic, copy structure, visual hierarchy, reusable elements.</li>
+<li><strong>Then ask it to write the SKILL.md.</strong> Using the analysis, Claude writes the skill's instructions — which encode the patterns it found into reusable rules.</li>
+</ol>
+
+<div class="prompt-box">
+<span class="prompt-label">Step 1 — Ask Claude to analyse your reference</span>
+<button class="copy-btn">Copy</button>
+Analyse the landing page template in the skills/landing-page/ folder. Identify:
+- The overall layout structure and section order
+- The copy patterns (headline format, CTA language, social proof placement)
+- The visual style (spacing, colours, typography conventions)
+- What makes this template feel on-brand vs generic
+- The reusable elements that appear across all uses of this template
+
+Write a detailed analysis to skills/landing-page/template-analysis.md.
+</div>
+
+<div class="prompt-box">
+<span class="prompt-label">Step 2 — Ask Claude to write the SKILL.md</span>
+<button class="copy-btn">Copy</button>
+Based on the template analysis in skills/landing-page/template-analysis.md and the brand guide in context/brand-guide.md, write a SKILL.md file for the landing page skill.
+
+The SKILL.md should tell Claude:
+- What this skill does (one sentence)
+- When to use it (what triggers it)
+- What inputs it needs from the user (campaign name, audience, offer, CTA)
+- The exact output format (sections, order, copy conventions)
+- Visual and brand constraints to always apply
+- What to never do (common mistakes to avoid)
+
+Save to skills/landing-page/SKILL.md.
+</div>
+
+<h2>The five tools you built in Module 4 are now skills</h2>
+<p>Every spec template from Module 4 can become a skill. The process is the same: take the spec, add it to a SKILL.md, include the best example output you've produced as a reference, and save it to the skills folder. Now instead of pasting the full spec every time, you just say "build a lead calculator" and Claude runs the skill with your brand context already loaded.</p>
+
+<div class="prompt-box">
+<span class="prompt-label">Convert a Module 4 spec into a skill</span>
+<button class="copy-btn">Copy</button>
+I have an existing spec and a good example output for my lead calculator tool. Using these as references, write a SKILL.md file that encodes this as a reusable skill.
+
+The skill should:
+- Accept inputs: [product name, target audience, 3 input fields, 1-2 output metrics]
+- Apply our brand colours and typography automatically
+- Follow the same result card structure as the example output
+- Include the email gate pattern after results
+
+Reference files: [paste your spec] + [paste or attach your example HTML output]
+
+Save to skills/lead-calculator/SKILL.md.
+</div>
+
+<h2>Installing the official Anthropic skill library</h2>
+<p>Anthropic maintains an official skills repository with pre-built skills for common tasks — PowerPoint creation, document generation, data visualisation, and more. These are a useful starting point you can extend with your brand context.</p>
+<p>In Claude Code, type <code>/plugin</code> → add the official skills GitHub repository → search "document skills" → install. Once installed, type <code>/</code> to see all available skills. You can then extend any official skill with your brand templates using the reference-based method above.</p>
+
+<div class="callout tip">
+  <span class="callout-label">Start with three skills maximum</span>
+  Build three skills well rather than twelve skills roughly. A well-built skill with clear instructions, a good reference, and brand context produces consistent results. A poorly-built skill produces inconsistent output that's harder to debug than starting from scratch. Quality over quantity — you can always add more.
+</div>
+
+<h2>The image generation skill (MCP-connected)</h2>
+<p>Some skills connect to external tools via MCP (Model Context Protocol). The most common for marketers: an image generation skill that connects to a generative AI image model and applies your visual style library automatically.</p>
+<p>To set this up: create a <code>.mcp.json</code> file in your project root that specifies which MCP servers to connect to. Then create a skill that references your visual style library and uses the connected model for generation. This is more advanced — covered properly in the agents lesson. But the principle is the same: a skill with references and brand constraints, now with an external tool available.</p>
+
+</div>
+
+<div class="exercise">
+  <span class="exercise-label">Exercise 6.1</span>
+  <div class="exercise-title">Convert one Module 4 tool into a skill</div>
+  <ol>
+    <li>Pick the tool you built in Module 4 that you're most likely to reuse</li>
+    <li>Create a <code>skills/[tool-name]/</code> folder in your project</li>
+    <li>Save your Module 4 spec and your best example output inside it</li>
+    <li>Ask Claude to analyse the example output and write a SKILL.md using the prompts above</li>
+    <li>Test it: in a new conversation, simply ask Claude to "build a [tool name]" — it should load the skill automatically</li>
+  </ol>
+</div>
+
+<div class="lesson-nav">
+<a href="../5/lesson-2.html" class="lesson-nav-btn"><span class="lesson-nav-label">← Previous</span><span class="lesson-nav-title">Projects, memory + template library</span></a>
+<a href="lesson-2.html" class="lesson-nav-btn next"><span class="lesson-nav-label">Next →</span><span class="lesson-nav-title">Agents — your AI team members</span></a>
+</div>
+</main></div></div>
+<script src="../../app.js"></script></body></html>

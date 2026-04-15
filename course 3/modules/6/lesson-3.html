@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Routing + Running the Full Team — From Brief to Live</title>
+<link rel="stylesheet" href="../../css/style.css"></head>
+<body>
+<nav class="site-nav"><a href="../../index.html" class="nav-logo">brief<span>→</span>live</a>
+<div class="nav-links"><a href="../../index.html">Home</a></div></nav>
+<div class="page-wrap"><div class="two-col">
+<aside class="sidebar" id="sidebar"></aside>
+<main class="lesson-content">
+<div class="lesson-eyebrow">Module 06 · Lesson 3 of 3</div>
+<h1 class="lesson-title">Routing, the full team, and connecting to real workflows</h1>
+<p class="lesson-intro">Having agents is only half the system. The other half is telling Claude when to use them — through routing rules in CLAUDE.md — and connecting the team to where your real work lives: a shared task board, a Notion database, or your phone when you're away from your desk.</p>
+<div class="lesson-meta"><span class="lesson-meta-item"><span class="lesson-meta-dot"></span>25 minutes</span></div>
+
+<div class="prose">
+
+<h2>Agent routing in CLAUDE.md</h2>
+<p>Without routing rules, Claude decides on its own when to use an agent and when to handle a task directly. This produces unpredictable results — sometimes it delegates, sometimes it doesn't. Adding routing rules to your CLAUDE.md file makes the behaviour explicit and consistent.</p>
+<p>Add a routing section to your CLAUDE.md that tells Claude when each agent is appropriate:</p>
+
+<div class="prompt-box">
+<span class="prompt-label">CLAUDE.md routing rules — add this section</span>
+<button class="copy-btn">Copy</button>
+## Agent Routing
+
+Use agents for tasks that require synthesis, specialised judgment, or produce deliverables the agent is specifically equipped for. Use skills directly (without an agent) for straightforward execution tasks.
+
+**Route to @content-creator when:**
+- Writing blog posts, social copy, or email sequences
+- Building landing pages or campaign microsites
+- Producing any customer-facing marketing copy
+
+**Route to @data-analyst when:**
+- Analysing campaign performance data
+- Producing reports or dashboards from datasets
+- Comparing period-over-period metrics
+
+**Route to @market-researcher when:**
+- Researching audience segments or competitor positioning
+- Synthesising market signals into strategic insights
+- Producing research briefings before a campaign
+
+**Route to @creative-designer when:**
+- Generating social creatives or ad visuals
+- Building presentation decks
+- Producing any designed visual output
+
+**Route to @campaign-strategist when:**
+- Developing campaign briefs from research inputs
+- Building campaign plans across channels
+- Connecting insights to executional decisions
+
+**Use skills directly (no agent) for:**
+- Simple one-off formatting or editing tasks
+- Quick data lookups or calculations
+- Tasks that are entirely executional with no synthesis needed
+</div>
+
+<p>With this in your CLAUDE.md, when you give Claude a complex task it will decide whether to route to an agent or handle it directly — and you can rely on that decision being consistent.</p>
+
+<h2>Running the full team on a complex brief</h2>
+<p>The real test of the system is a complex, multi-deliverable task. Here's what happens when you give it something like a full campaign launch:</p>
+
+<div class="prompt-box">
+<span class="prompt-label">Full campaign brief — give this to Claude directly</span>
+<button class="copy-btn">Copy</button>
+We are launching a new campaign for [product/service] targeting [audience]. We need a full marketing package:
+
+1. Market research — target audience, competitor positioning, key messages
+2. Campaign brief — tagline, messaging hierarchy, channel strategy
+3. Landing page — using our landing page skill
+4. Social content — 3 posts for LinkedIn, 3 for Instagram
+5. Ad creative brief — key visual directions for the designer
+
+Work through these in order. Use agents where appropriate per the routing rules in CLAUDE.md. Produce all deliverables as files in the working/campaign-[name]/ folder.
+</div>
+
+<p>Claude will consult the routing rules, decide which steps need an agent and which are direct execution, and coordinate the sequence. Research happens first. The campaign brief is built from the research. The content is built from the brief. Each step informs the next — and because you're using agents with brand context loaded, everything is connected to the same campaign theme.</p>
+
+<h2>Connecting to a shared task board (Notion via MCP)</h2>
+<p>For teams, the most practical setup is a shared Notion board where anyone can drop a task and the AI team picks it up and executes it. This works via the Notion MCP server.</p>
+
+<h3>Setup</h3>
+<p>Add the Notion MCP server to your <code>.mcp.json</code> file in your project root:</p>
+<div class="prompt-box">
+<span class="prompt-label">.mcp.json — add Notion connection</span>
+<button class="copy-btn">Copy</button>
+{
+  "mcpServers": {
+    "notion": {
+      "command": "npx",
+      "args": ["-y", "@notionhq/notion-mcp-server"],
+      "env": {
+        "NOTION_API_KEY": "your-notion-integration-token"
+      }
+    }
+  }
+}
+</div>
+<p>Get your Notion integration token at <a href="https://www.notion.so/profile/integrations" target="_blank">notion.so/profile/integrations</a> → New integration → copy the Internal Integration Token. Share the Notion database with your integration.</p>
+
+<h3>The task board structure</h3>
+<p>Create a simple Kanban database in Notion with these properties: Task Title, Details, Priority (High/Medium/Low), Status (To-Do / In Progress / Complete), Assigned Agent, Output Path. Tasks in "To-Do" are pending. Tasks in "Complete" have been executed with the output file path logged.</p>
+
+<h3>Running the task board</h3>
+<div class="prompt-box">
+<span class="prompt-label">Scan and execute pending tasks</span>
+<button class="copy-btn">Copy</button>
+Scan the marketing task board in Notion. Find all tasks with status "To-Do", sorted by Priority (High first). For each task:
+1. Read the task title and details
+2. Determine which agent or skill should handle it based on the CLAUDE.md routing rules
+3. Execute the task
+4. Save the output to the working folder and log the file path
+5. Update the task status to "Complete" in Notion
+
+Start with the highest priority task and work through them in order.
+</div>
+
+<p>This creates a genuine asynchronous workflow: your team adds tasks to the board throughout the day, and the AI team picks them up and executes them. You review the outputs in the working folder at whatever cadence makes sense — it doesn't have to be live.</p>
+
+<h2>Remote control from your phone</h2>
+<p>Claude Code and Claude Cowork both support a remote control feature that connects your mobile device to your local running session. This is the same as the Dispatch function in Cowork — you activate it in one place and it works across both.</p>
+<p>To activate: in your Claude Code session, type <code>/remote-control</code>. You'll get a unique link. Open that link on your phone. You're now connected to your local session and can send tasks from anywhere — while commuting, between meetings, from bed in the morning.</p>
+<p>The tasks you send from your phone run inside your local session, with all your agents, skills, and context loaded. Output files are saved locally as normal. The session runs while your computer is awake.</p>
+
+<div class="callout warning">
+  <span class="callout-label">Don't share the remote control link</span>
+  The remote control link gives full control of your Claude Code session to whoever has it. It's for your use only — not for sharing with team members who want to submit tasks. For team task submission, use the Notion task board approach above.
+</div>
+
+<div class="callout important">
+  <span class="callout-label">Context limits apply</span>
+  Each session has a context window. For long-running multi-agent work, context fills up over time. If output quality drops, use <code>/clear</code> to reset the context, or type "clear conversation" in the remote interface. Your files and outputs are saved locally and persist across context resets — only the conversation history clears.
+</div>
+
+<h2>What the full system looks like</h2>
+<p>When everything is connected, here's what you have:</p>
+<ul>
+<li>A <code>skills/</code> folder with your five core marketing skills, each encoded with brand context and reference examples</li>
+<li>A <code>.claude/agents/</code> folder with five specialised agents, each equipped with the skills relevant to their role</li>
+<li>A <code>CLAUDE.md</code> that loads your brand context automatically and routes complex tasks to the right agent</li>
+<li>A Notion task board where your team submits work and the agents execute it</li>
+<li>Remote access from your phone so you can queue tasks from anywhere</li>
+</ul>
+<p>This is the system the transcript from the Go Travel example demonstrates — five agents, twelve skills, connected to a shared task board, accessible remotely. The scale is adjustable. Start with two agents and three skills. Add more as you see what's actually worth automating.</p>
+
+<div class="callout do">
+  <span class="callout-label">The real principle throughout</span>
+  Skills encode what good looks like. Agents focus who does what. CLAUDE.md routes the work. Context — your brand file, your references, your anti-generic rules — is what makes every output actually yours rather than generic. That's the complete system. Everything in this course has been building toward it.
+</div>
+
+</div>
+
+<div class="lesson-nav">
+<a href="lesson-2.html" class="lesson-nav-btn"><span class="lesson-nav-label">← Previous</span><span class="lesson-nav-title">Agents — your AI team members</span></a>
+<div></div>
+</div>
+</main></div></div>
+<script src="../../app.js"></script></body></html>

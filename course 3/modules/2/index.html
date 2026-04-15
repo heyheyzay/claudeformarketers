@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>The spec format — write it once, build it right — From Brief to Live</title>
+<link rel="stylesheet" href="../../css/style.css"></head>
+<body>
+<nav class="site-nav"><a href="../../index.html" class="nav-logo">brief<span>→</span>live</a>
+<div class="nav-links"><a href="../../index.html">Home</a><a href="lesson-2.html" class="nav-cta">Next →</a></div></nav>
+<div class="page-wrap"><div class="two-col">
+<aside class="sidebar" id="sidebar"></aside>
+<main class="lesson-content">
+<div class="lesson-eyebrow">Module 02 · Lesson 1 of 3</div>
+<h1 class="lesson-title">The spec format — write it once, build it right</h1>
+<p class="lesson-intro">The brief that works is not a longer prompt. It's a structured one. Six fields. This lesson gives you the format and shows why each field matters — and what happens when you skip one.</p>
+<div class="lesson-meta"><span class="lesson-meta-item"><span class="lesson-meta-dot"></span>20 minutes · Template included</span></div>
+<div class="prose">
+<h2>Why structure beats length</h2>
+<p>Most people's first prompts produce something 60% right. The spec format produces something 90% right. The difference isn't length — you can write a 500-word prompt that still misses the mark. The difference is structure: six specific pieces of information that answer the questions Claude needs answered before it starts building.</p>
+<p>The three most commonly missing fields are: <em>who specifically uses this</em>, <em>what happens after the main action</em>, and <em>what you are explicitly not building</em>. When these are missing, Claude fills them in with generic assumptions. Those assumptions are why the first version always needs significant revision.</p>
+
+<h2>The six fields</h2>
+<h3>1. Who it's for</h3>
+<p>Not your company's target audience. The specific person using this tool in the specific situation they're in when they open it. The more specific, the better the output.</p>
+<p>Bad: "B2B marketers"<br>Good: "A VP of Marketing at a 20–50 person SaaS company preparing a quarterly budget review who needs to justify ad spend to a CFO who doesn't understand marketing metrics"</p>
+
+<h3>2. What they do</h3>
+<p>One action. The main thing the user does. Not options — the one thing this tool exists to enable. If there are two equal main actions, the scope is too wide — pick one.</p>
+
+<h3>3. What happens after</h3>
+<p>What does the user see, receive, or experience immediately after completing the main action? This is what gets left out of most prompts. It's also what most users actually care about. The result moment is the whole point of most marketing tools.</p>
+
+<h3>4. What it should feel like</h3>
+<p>Two or three reference points for the visual tone. "Clean and minimal, similar to Stripe's pricing page" is enough. "Professional and trustworthy" is not — that describes nothing. Specific visual references produce specific outputs.</p>
+
+<h3>5. What you are not building</h3>
+<p>Almost nobody includes this. It's also the field that prevents the most wasted revisions. Explicitly tell Claude what to exclude. "No user accounts. No email sending. No dashboard. No admin panel." Without this, Claude often adds features you didn't ask for.</p>
+
+<h3>6. Content to include</h3>
+<p>Specific copy, specific data, specific brand elements. If you have a headline you want, include it. If you have specific input labels, include them. If you have a brand colour, include it. Don't make Claude guess at content you already have.</p>
+
+<h2>The full spec template</h2>
+<div class="prompt-box">
+<span class="prompt-label">Full spec template — copy and fill in</span>
+<button class="copy-btn">Copy</button>
+Build a <span class="placeholder">[type of tool]</span>.
+
+WHO IT'S FOR:
+<span class="placeholder">[Specific person in a specific situation — not a demographic, a scenario]</span>
+
+WHAT THEY DO:
+<span class="placeholder">[The one main action on this page]</span>
+
+WHAT HAPPENS AFTER:
+<span class="placeholder">[What they see/receive/experience immediately after completing the action]</span>
+
+VISUAL FEEL:
+<span class="placeholder">[2–3 reference points or descriptions. Brand colour hex if you have one.]</span>
+
+NOT BUILDING:
+No user accounts. No login. No email sending.
+<span class="placeholder">[Any other features to explicitly exclude]</span>
+
+CONTENT TO INCLUDE:
+<span class="placeholder">[Specific copy, labels, data, or brand elements — or write "generate appropriate copy"]</span>
+</div>
+
+<div class="callout tip">
+  <span class="callout-label">Self-check before submitting</span>
+  Read your spec and ask: if someone else built this tool without any other context, would they build the right thing? If the answer to that is no — that's where your revision goes.
+</div>
+</div>
+<div class="lesson-nav">
+<a href="../1/lesson-4.html" class="lesson-nav-btn"><span class="lesson-nav-label">← Previous</span><span class="lesson-nav-title">Export, deploy, share</span></a>
+<a href="lesson-2.html" class="lesson-nav-btn next"><span class="lesson-nav-label">Next →</span><span class="lesson-nav-title">Anti-patterns</span></a>
+</div>
+</main></div></div>
+<script src="../../app.js"></script></body></html>

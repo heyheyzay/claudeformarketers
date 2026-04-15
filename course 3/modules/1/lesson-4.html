@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Export, deploy, share — getting a live URL — From Brief to Live</title>
+<link rel="stylesheet" href="../../css/style.css"></head>
+<body>
+<nav class="site-nav"><a href="../../index.html" class="nav-logo">brief<span>→</span>live</a>
+<div class="nav-links"><a href="../../index.html">Home</a><a href="../2/index.html" class="nav-cta">Next →</a></div></nav>
+<div class="page-wrap"><div class="two-col">
+<aside class="sidebar" id="sidebar"></aside>
+<main class="lesson-content">
+<div class="lesson-eyebrow">Module 01 · Lesson 4 of 4</div>
+<h1 class="lesson-title">Export, deploy, share — getting a live URL</h1>
+<p class="lesson-intro">Five minutes of work. The Artifact becomes a file, the file becomes a URL, the URL goes in your bio. This lesson covers the exact steps and the one check to run before sharing publicly.</p>
+<div class="lesson-meta"><span class="lesson-meta-item"><span class="lesson-meta-dot"></span>15 minutes · Deploy exercise</span></div>
+<div class="prose">
+<h2>Exporting from Claude Artifacts</h2>
+<p>When your Artifact looks right, click the <strong>download icon</strong> in the top-right of the Artifact panel. Claude exports a single HTML file containing everything — HTML, CSS, and JavaScript — in one self-contained document. No dependencies, no build step, no package manager.</p>
+<p>This file is what you deploy. It runs anywhere that can serve static HTML files, which is essentially everywhere.</p>
+
+<h2>Deploying to Netlify (2 minutes, free)</h2>
+<ol>
+<li>Go to <strong>netlify.com</strong> and sign up free</li>
+<li>On the dashboard, find the drag-and-drop zone: <em>"Drag and drop your site's output folder here"</em></li>
+<li>Drag your downloaded HTML file directly onto it</li>
+<li>Netlify deploys in under 30 seconds and gives you a URL like <code>random-name.netlify.app</code></li>
+</ol>
+<p>That's it. The URL is live immediately and works on any device.</p>
+
+<div class="callout tip">
+  <span class="callout-label">Custom domain</span>
+  On Netlify's free tier you can connect a custom domain (e.g. yourname.com) in Settings → Domain Management. A domain costs ~$10/year from Namecheap or Porkbun. Netlify walks you through the DNS setup.
+</div>
+
+<h2>The pre-launch check — run this before sharing</h2>
+<p>For most simple Artifact-built tools, serious security issues are rare. But run this once before putting any URL in front of real people:</p>
+<div class="prompt-box">
+<span class="prompt-label">Pre-launch check — paste into Claude before exporting</span>
+<button class="copy-btn">Copy</button>
+Before I share this publicly, review the code and check for:
+
+1. Any API keys, tokens, or secrets visible in the HTML or JavaScript (these should never be in frontend code)
+2. Any place where user-provided input is displayed on the page without being sanitised (XSS risk)
+3. Any pages or routes that are accessible but weren't intentionally made public
+4. Any placeholder text, test data, or TODO comments still visible to users
+
+List any issues you find with severity (high / medium / low) and how to fix them. If nothing is found, confirm it's clear to share.
+</div>
+<p>Fix anything rated high before sharing. Medium and low can wait for version two unless they involve real user data.</p>
+
+<h2>After it's live</h2>
+<p>Send the URL to one person who matches the user you described in Lesson 1.1. Ask two questions specifically: "What confused you?" and "Was there anything that stopped you from finishing [the main action]?"</p>
+<p>One piece of real user feedback is worth more than ten rounds of solo reviewing. It will tell you exactly what to fix in version two — and version two is faster to build because you know what matters.</p>
+
+<div class="callout do">
+  <span class="callout-label">Module 1 complete</span>
+  You have a live tool with a URL. That puts you ahead of most marketers who have been meaning to build something "when they have time." Module 2 makes the next one significantly faster by teaching you to write the brief that gets it right in one or two rounds instead of four or five.
+</div>
+
+<div class="exercise">
+  <span class="exercise-label">Exercise 1.4</span>
+  <div class="exercise-title">Deploy your tool</div>
+  <ol>
+    <li>Run the pre-launch check prompt. Address any high-severity findings.</li>
+    <li>Download the HTML file from the Artifact panel</li>
+    <li>Drag it onto netlify.com</li>
+    <li>Open the live URL on your phone — does it work on mobile?</li>
+    <li>Send to one real user. Ask: "What confused you?" and "Did anything stop you from finishing?"</li>
+  </ol>
+</div>
+</div>
+<div class="lesson-nav">
+<a href="lesson-3.html" class="lesson-nav-btn"><span class="lesson-nav-label">← Previous</span><span class="lesson-nav-title">The review loop</span></a>
+<a href="../2/index.html" class="lesson-nav-btn next"><span class="lesson-nav-label">Next →</span><span class="lesson-nav-title">Module 02 · The Brief</span></a>
+</div>
+</main></div></div>
+<script src="../../app.js"></script></body></html>
